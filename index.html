@@ -1291,7 +1291,7 @@ function backdrop(key){
 
 function actions(){
   bar.replaceChildren();
-  const btn=(t,f,off,desc)=>{const b=el('button',desc?'move':null,t);b.type='button';b.disabled=!!off;b.onclick=f;if(desc)b.append(el('small',null,desc));bar.append(b);};
+  const btn=(t,f,off,desc)=>{const b=el('button',desc?'move':null,fill(t));b.type='button';b.disabled=!!off;b.onclick=f;if(desc)b.append(el('small',null,desc));bar.append(b);};
   const note=t=>bar.append(el('span','sub',t));
   const s=S, has=(o,k)=>s[o]?.[k], full=(s.hp??100)>=100;
   if(s.phase==='choose'){ const k=ORDER[Object.keys(s.visited||{}).length]; if(k) btn(PLACES[k].name,()=>goPlace(k)); }
@@ -1363,7 +1363,7 @@ function update(v){
   const done=['final','gift','last','photo','end'].includes(v.phase);
   const last=ORDER[Object.keys(v.visited||{}).length-1];   /* 이동 중에는 방금 있던 곳 */
   const where=done?'platform':v.phase==='road'?'road':v.phase==='choose'?last:v.place;
-  const title=done?T('platform'):v.phase==='road'?T('road'):v.phase==='choose'?(last?T('moving'):T('hall')):PLACES[v.place].name;
+  const title=done?T('platform'):v.phase==='road'?T('road'):v.phase==='choose'?(last?T('moving'):T('hall')):fill(PLACES[v.place].name);
   const paint=()=>{ $('header span').textContent=title; backdrop(where); };
   const spot=where||'hall';
   if(lastSpot && lastSpot!==spot && v.phase!=='end'){
@@ -1475,7 +1475,7 @@ function debugPanel(){
   const group=(title,list)=>{ const g=el('div','grid'); for(const [t,kind,arg] of list) b(t,()=>jump(kind,arg,as),g); box.append(el('p','sub',title),g); };
   box.append(el('h2',null,'디버그'),el('p','sub','누르면 혼자 쓰는 시험 방이 새로 열립니다.'),who);
   group('시작 전',[['대기실','lobby'],['필독 창','brief'],['프로필 작성','profile'],['문자 입력·수신','sms'],['문자 → 첫 강당','opening'],['장소 선택','choose']]);
-  group('장소',Object.values(PLACES).map((p,i)=>[p.name,'place',i+1]));
+  group('장소',Object.values(PLACES).map((p,i)=>[fill(p.name),'place',i+1]));
   group('전투',FOES.map((f,i)=>[f.name,'battle',i+1]));
   group('결말',[['눈길','road'],['플랫폼','final'],['건넬 물건 고르기','gift'],['마지막 한마디','last'],['기차 타기','photo'],['엔딩','end']]);
   const foot=el('div','grid');
