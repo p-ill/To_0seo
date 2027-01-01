@@ -452,7 +452,7 @@ async function prologue(){
   if(playing&&!played) return;
   if(opened||played||room.opened||store.get('seen')===code){ if(!played&&store.get('seen')===code) resumed=true; played=true; return startGame(); }
   if(!room.sms){
-    show('sms'); hushed=true;
+    show('sms'); hushed=true; { const t=$('#smsForm .sub').firstChild; t.textContent=t.textContent.replace(/^B(?=에게)/,nameOf('B')); }
     $('#smsMe').replaceChildren(chip(role));
     $('#smsForm').style.display=role==='A'?'':'none';
     $('#smsWait').textContent=role==='A'?'':T('waitSms');
